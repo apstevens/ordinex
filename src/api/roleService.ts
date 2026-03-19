@@ -1,3 +1,5 @@
+import type { User } from "./userService";
+
 // Dataverse Role entity mappings
 interface DataverseRole {
   roleid: string;
@@ -9,6 +11,13 @@ interface DataverseRole {
   iscustomizable?: {
     Value: boolean;
   };
+}
+
+// Dataverse user from role association
+interface DataverseRoleUser {
+  systemuserid: string;
+  fullname: string;
+  internalemailaddress: string;
 }
 
 export interface Role {
@@ -42,16 +51,28 @@ export async function getRoles(
   return response.value.map(mapDataverseRole);
 }
 
+// Map Dataverse role user to app User type
+function mapDataverseRoleUser(dvUser: DataverseRoleUser): User {
+  return {
+    id: dvUser.systemuserid,
+    name: dvUser.fullname,
+    email: dvUser.internalemailaddress,
+    role: "User", // Role information not available in this context
+    status: "Active",
+    createdAt: "",
+  };
+}
+
 // Get users assigned to a specific role
 export async function getUsersByRole(
-  call: (path: string, options?: RequestInit) => Promise<{ value: unknown[] }>,
+  call: (path: string, options?: RequestInit) => Promise<{ value: DataverseRoleUser[] }>,
   roleId: string
-): Promise<unknown[]> {
+): Promise<User[]> {
   const response = await call(
     `roles(${roleId})/systemuserroles_association?$select=systemuserid,fullname,internalemailaddress`
   );
 
-  return response.value;
+  return response.value.map(mapDataverseRoleUser);
 }
 
 // Assign role to user
