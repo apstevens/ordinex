@@ -1,0 +1,145 @@
+.reports-container {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.reports-header {
+  margin-bottom: 30px;
+}
+
+.reports-header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #333;
+}
+
+.reports-content {
+  display: flex;
+  gap: 20px;
+  min-height: 600px;
+}
+
+/* Sidebar */
+.reports-sidebar {
+  width: 250px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  height: fit-content;
+}
+
+.reports-sidebar h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.reports-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.reports-list li {
+  padding: 12px 15px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #555;
+  font-size: 14px;
+}
+
+.reports-list li:hover {
+  background: #f5f5f5;
+  color: #333;
+}
+
+.reports-list li.active {
+  background: #0078d4;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* Viewer */
+.reports-viewer {
+  flex: 1;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 600px;
+}
+
+.reports-loading,
+.reports-error,
+.reports-placeholder {
+  text-align: center;
+  color: #666;
+}
+
+.reports-error {
+  color: #d32f2f;
+}
+
+.reports-error p {
+  font-size: 14px;
+}
+
+.reports-placeholder p {
+  font-size: 16px;
+  color: #999;
+}
+
+/* Power BI Embed Container */
+.powerbi-embed-container {
+  width: 100%;
+  height: 100%;
+  min-height: 600px;
+}
+
+.powerbi-frame {
+  width: 100%;
+  height: 600px;
+  border: none;
+}
+
+.powerbi-placeholder {
+  text-align: center;
+  padding: 40px;
+}
+
+.powerbi-placeholder h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.powerbi-placeholder p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.powerbi-placeholder .hint {
+  font-size: 12px;
+  color: #999;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .reports-content {
+    flex-direction: column;
+  }
+
+  .reports-sidebar {
+    width: 100%;
+  }
+}
